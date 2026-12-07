@@ -59,12 +59,27 @@
   .filters button{font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--muted)}
   .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-  .grid.wide{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+  .grid.wide{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
   .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
   .frame{position:relative;background:var(--soft);aspect-ratio:9/16}
   .frame.h{aspect-ratio:16/9}
   .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .frame.playing{background:#000}
+  .thumb{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;overflow:hidden;background:#111;display:block}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .thumb .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.35) 100%);transition:background .3s}
+  .thumb .playbtn{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;
+    background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;padding-left:4px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s,background .25s,color .25s}
+  .thumb .playbtn::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:pulse 2.2s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+  .thumb .src{position:absolute;top:12px;left:12px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px}
+  .item{transition:transform .25s,box-shadow .25s}
+  .item:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+  .item:hover .thumb img{transform:scale(1.06)}
+  .item:hover .thumb .playbtn{transform:scale(1.1);background:var(--accent);color:#fff}
+  .thumb:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
   .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:13px;text-align:center;padding:20px;
     background:repeating-linear-gradient(135deg,var(--soft) 0 12px,#ecebe5 12px 24px)}
   .play{width:52px;height:52px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.08)}
@@ -277,21 +292,21 @@ const CONFIG = {
   // Vertical videos: Instagram reel links, YouTube Shorts links, or files in the videos/ folder.
   // category becomes a filter button. poster = cover image for video files.
   reels: [
-    { url: "videos/foreign-client-reel.mp4", poster: "videos/foreign-client-reel.jpg", title: "Podcast Reel — Motion Graphics", client: "International client", category: "Editing", result: "" },
-    { url: "https://youtu.be/o-OCZb8BrFU", title: "Earth Rhythm — Brand", client: "Earth Rhythm", category: "Social", result: "" },
-    { url: "videos/trading-reel.mp4", poster: "videos/trading-reel.jpg", title: "Trading Creator — Talking-Head Reel", client: "Finance creator · Animated captions", category: "Social", result: "" },
-    { url: "https://youtu.be/O6JbUuSdVxg", title: "Ashok Aggrawal — Social Media Content", client: "Ashok Aggrawal · Newton School", category: "Social", result: "" },
-    { url: "videos/mba-admission-reel.mp4", poster: "videos/mba-admission-reel.jpg", title: "MBA Admissions 2026 — Education Reel", client: "Education creator · B-roll & graphics", category: "Social", result: "" },
-    { url: "videos/detailing-street.mp4", poster: "videos/detailing-street.jpg", title: "Detailing Street — Brand Reel", client: "Detailing Street · Car detailing studio", category: "Social", result: "" },
-    { url: "https://youtu.be/nlLwR7kNHK8", title: "Advanced Edit — Ashok Aggrawal", client: "Ashok Aggrawal · Storytelling", category: "Social", result: "" },
-    { url: "https://youtu.be/dmn3umPbsRY", title: "Podcast Clip — Short Form", client: "Podcast Clips", category: "Editing", result: "" },
-    { url: "https://www.instagram.com/reel/DWgwZdsDxyX/", title: "Event edit", client: "Event highlight reel", category: "Events", result: "" },
+    { url: "videos/foreign-client-reel.mp4", poster: "thumbs/foreign-client-reel.jpg", title: "Podcast Reel — Motion Graphics", client: "International client", category: "Editing", result: "" },
+    { url: "https://youtu.be/o-OCZb8BrFU", poster: "thumbs/o-OCZb8BrFU.jpg", title: "Earth Rhythm — Brand", client: "Earth Rhythm", category: "Social", result: "" },
+    { url: "videos/trading-reel.mp4", poster: "thumbs/trading-reel.jpg", title: "Trading Creator — Talking-Head Reel", client: "Finance creator · Animated captions", category: "Social", result: "" },
+    { url: "https://youtu.be/O6JbUuSdVxg", poster: "thumbs/O6JbUuSdVxg.jpg", title: "Ashok Aggrawal — Social Media Content", client: "Ashok Aggrawal · Newton School", category: "Social", result: "" },
+    { url: "videos/mba-admission-reel.mp4", poster: "thumbs/mba-admission-reel.jpg", title: "MBA Admissions 2026 — Education Reel", client: "Education creator · B-roll & graphics", category: "Social", result: "" },
+    { url: "videos/detailing-street.mp4", poster: "thumbs/detailing-street.jpg", title: "Detailing Street — Brand Reel", client: "Detailing Street · Car detailing studio", category: "Social", result: "" },
+    { url: "https://youtu.be/nlLwR7kNHK8", poster: "thumbs/nlLwR7kNHK8.jpg", title: "Advanced Edit — Ashok Aggrawal", client: "Ashok Aggrawal · Storytelling", category: "Social", result: "" },
+    { url: "https://youtu.be/dmn3umPbsRY", poster: "thumbs/dmn3umPbsRY.jpg", title: "Podcast Clip — Short Form", client: "Podcast Clips", category: "Editing", result: "" },
   ],
 
   // Horizontal videos (long-form, podcasts, event films)
   longform: [
-    { url: "videos/milky-way.mp4", poster: "videos/milky-way.jpg", title: "Milky Way — Event Aftermovie", client: "Milky Way", category: "Events", result: "" },
-    { url: "https://youtu.be/eMTZXsm0d3s", title: "Top Health Podcast — Trailer", client: "Top Health Podcast", category: "Editing", result: "" },
+    { url: "videos/milky-way.mp4", poster: "thumbs/milky-way.jpg", title: "Milky Way — Event Aftermovie", client: "Milky Way", category: "Events", result: "" },
+    { url: "https://www.instagram.com/reel/DWgwZdsDxyX/", poster: "thumbs/event-reel.jpg", title: "Event edit", client: "Event highlight reel", category: "Events", result: "" },
+    { url: "https://youtu.be/eMTZXsm0d3s", poster: "thumbs/eMTZXsm0d3s.jpg", title: "Top Health Podcast — Trailer", client: "Top Health Podcast", category: "Editing", result: "" },
   ],
 
   // Real client quotes only. Leave the list empty to hide this section.
@@ -314,15 +329,31 @@ function embedUrl(url){
 }
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+const isFile = url => /\.(mp4|webm|mov)$/i.test(url || "");
+function ytId(url){ const m = (url || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/); return m && !/instagram/.test(url) ? m[1] : null; }
+
+// What plays after the cover is clicked
+function playerHtml(v){
+  if(isFile(v.url)) return `<video src="${esc(v.url)}" controls playsinline autoplay></video>`;
+  let src = embedUrl(v.url);
+  if(!src) return "";
+  if(ytId(v.url)) src += "&autoplay=1&playsinline=1";
+  return `<iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;
+}
+const PLAY_ICON = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`;
+
 function card(v, horizontal){
-  const src = embedUrl(v.url);
-  const isFile = /\.(mp4|webm|mov)$/i.test(v.url || "");
-  const media = isFile
-    ? `<video src="${esc(v.url)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls playsinline preload="none"></video>`
-    : src
-    ?`<iframe src="${src}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe>`
-    : `<div class="empty"><div class="play">▶</div>Paste a link in CONFIG</div>`;
-  return `<div class="item" data-cat="${esc(v.category)}">
+  const poster = v.poster || (ytId(v.url) ? `https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg` : "");
+  const source = isFile(v.url) ? "" : /instagram/.test(v.url) ? "Instagram" : ytId(v.url) ? "YouTube" : "";
+  const media = !v.url
+    ? `<div class="empty"><div class="play">▶</div>Paste a link in CONFIG</div>`
+    : `<button class="thumb" type="button" aria-label="Play ${esc(v.title)}">
+         ${poster ? `<img src="${esc(poster)}" alt="" loading="lazy">` : ""}
+         <span class="shade"></span>
+         ${source ? `<span class="src">${source}</span>` : ""}
+         <span class="playbtn">${PLAY_ICON}</span>
+       </button>`;
+  return `<div class="item" data-cat="${esc(v.category)}" data-v="${esc(JSON.stringify(v))}">
     <div class="frame ${horizontal ? "h" : ""}">${media}</div>
     <div class="meta"><div class="tag">${esc(v.category)}</div><h3>${esc(v.title)}</h3><p>${esc(v.client)}</p>
     ${v.result ? `<span class="result">📈 ${esc(v.result)}</span>` : ""}</div></div>`;
@@ -331,6 +362,17 @@ function card(v, horizontal){
 document.getElementById("stats").innerHTML = CONFIG.stats.map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
 document.getElementById("reels").innerHTML = CONFIG.reels.map(v => card(v, false)).join("");
 document.getElementById("longform").innerHTML = CONFIG.longform.map(v => card(v, true)).join("");
+
+// Click a cover → play that video; any other playing video goes back to its cover
+document.getElementById("work").addEventListener("click", e => {
+  const btn = e.target.closest(".thumb"); if(!btn) return;
+  document.querySelectorAll(".frame.playing").forEach(f => { f.innerHTML = f.dataset.cover; f.classList.remove("playing"); });
+  const frame = btn.parentElement, v = JSON.parse(frame.parentElement.dataset.v);
+  frame.dataset.cover = frame.innerHTML;
+  frame.innerHTML = playerHtml(v);
+  frame.classList.add("playing");
+  const vid = frame.querySelector("video"); if(vid) vid.play().catch(()=>{});
+});
 
 const cats = ["All", ...new Set([...CONFIG.reels, ...CONFIG.longform].map(v => v.category))];
 const filters = document.getElementById("filters");
